@@ -5,11 +5,11 @@ import { useState } from "react";
 import { Icon } from "./icons";
 
 const NAV = [
-  { href: "/designer/", label: "3D Designer" },
-  { href: "/catalog/", label: "Catalog" },
-  { href: "/designs/", label: "Ready-made designs" },
-  { href: "/about/", label: "About" },
-  { href: "/contact/", label: "Contact & Order" },
+  { href: "/designer/", label: "3D konstruktor" },
+  { href: "/catalog/", label: "Katalog" },
+  { href: "/designs/", label: "Tayar dizaynlar" },
+  { href: "/about/", label: "Biz haqqımızda" },
+  { href: "/contact/", label: "Baylanıs" },
 ];
 
 export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${p}`;
@@ -37,13 +37,14 @@ export default function Header({ dark = false }: { dark?: boolean }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/designer/" className={`btn hidden sm:inline-flex btn-brand !py-2.5`}>START 3D DESIGN</Link>
-          <button className="rounded-lg p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{Icon.menu}</button>
+          <Link href="/designer/" className="btn btn-brand hidden sm:inline-flex !py-2.5">3D DIZAYNDI BASLAW</Link>
+          <button className="grid h-11 w-11 place-items-center rounded-lg lg:hidden" onClick={() => setOpen(!open)} aria-label="Menyu">{Icon.menu}</button>
         </div>
       </div>
       {open && (
         <nav className={`border-t px-4 py-3 lg:hidden ${dark ? "border-white/10" : "border-navy-900/5"}`}>
-          {NAV.map((n) => <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium">{n.label}</Link>)}
+          {NAV.map((n) => <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3.5 text-base font-medium">{n.label}</Link>)}
+          <Link href="/designer/" onClick={() => setOpen(false)} className="btn btn-brand mt-2 w-full !py-3.5">3D DIZAYNDI BASLAW</Link>
         </nav>
       )}
     </header>

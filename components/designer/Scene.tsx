@@ -289,9 +289,9 @@ function Dimensions({ d, xs }: { d: DesignState; xs: Record<SectionKey, number> 
   return (
     <group position={[0, 0, 0.12]}>
       <Line points={[[-W / 2, top, 0], [W / 2, top, 0]]} color={c} lineWidth={2} />
-      <Label position={[0, top + 0.1, 0]}>Wall width {W.toFixed(2)} m</Label>
+      <Label position={[0, top + 0.1, 0]}>Diywal eni {W.toFixed(2)} m</Label>
       <Line points={[[-W / 2 - 0.12, 0, 0], [-W / 2 - 0.12, H, 0]]} color={c} lineWidth={2} />
-      <Label position={[-W / 2 - 0.12, H / 2, 0]}>Height {H.toFixed(2)} m</Label>
+      <Label position={[-W / 2 - 0.12, H / 2, 0]}>Biyikligi {H.toFixed(2)} m</Label>
       {(["left", "center", "right"] as SectionKey[]).map((k) => (
         <group key={k}>
           <Line points={[[xs[k] + 0.02, -0.05, 0], [xs[k] + d.sections[k].width - 0.02, -0.05, 0]]} color="#12223a" lineWidth={1.5} />
@@ -350,13 +350,22 @@ export function WallScene({ products, interactive = true, autoRotate = false, re
     return p ? p.thicknessMm / 1000 : 0.004;
   }));
 
+  const size = useThree((s) => s.size);
+  const aspect = size.width / Math.max(1, size.height);
   useEffect(() => {
     const c = controls.current;
     if (!c) return;
-    c.target.set(0, H * 0.48, 0);
-    c.object.position.set(0, H * 0.58, Math.max(3.6, W * 1.15 + 2));
+    // fit the whole wall into the view on any screen (portrait phones included)
+    const cam = c.object as THREE.PerspectiveCamera;
+    const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+    const distH = (H * 0.62) / t;
+    const distW = (W / 2 + 0.3) / (t * aspect);
+    const dist = Math.max(2.6, distH, distW) + 0.4;
+    c.target.set(0, H * 0.46, 0);
+    cam.position.set(0, H * 0.52, dist);
+    c.maxDistance = Math.max(10, dist * 1.6);
     c.update();
-  }, [resetKey, W, H]);
+  }, [resetKey, W, H, aspect]);
 
   return (
     <>

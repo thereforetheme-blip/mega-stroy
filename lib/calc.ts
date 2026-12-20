@@ -32,7 +32,7 @@ export function projectLines(d: DesignState, byId: Map<string, Product>): Projec
   for (const [id, area] of panelArea) {
     const p = byId.get(id)!;
     const unitArea = (p.widthMm / 1000) * (p.heightMm / 1000);
-    if (unitArea > 0) add(id, Math.ceil((area * (1 + WASTE)) / unitArea), `${area.toFixed(2)} m² + ${WASTE * 100}% waste`);
+    if (unitArea > 0) add(id, Math.ceil((area * (1 + WASTE)) / unitArea), `${area.toFixed(2)} m² + ${WASTE * 100}% qosımsha`);
   }
 
   // Moldings: perimeter of the frame (inset 6 cm)
@@ -42,7 +42,7 @@ export function projectLines(d: DesignState, byId: Map<string, Product>): Projec
     const p = byId.get(s.moldingId)!;
     const per = 2 * (Math.max(0, s.width - 0.12) + Math.max(0, H - 0.12));
     const len = p.widthMm / 1000 || 2.4;
-    add(s.moldingId, Math.ceil((per * 1.05) / len), `${per.toFixed(2)} m frame (${k})`);
+    add(s.moldingId, Math.ceil((per * 1.05) / len), `${per.toFixed(2)} m ramka`);
   }
 
   // Lights
@@ -50,7 +50,7 @@ export function projectLines(d: DesignState, byId: Map<string, Product>): Projec
     const p = byId.get(l.productId);
     if (!p) continue;
     if (p.unit === "m") add(p.id, Math.ceil(l.scale * 1.05 * 10) / 10, `${l.scale.toFixed(2)} m`);
-    else add(p.id, 1, "1 pc");
+    else add(p.id, 1, "1 dana");
   }
 
   const lines: ProjectLine[] = [];
@@ -66,9 +66,9 @@ export function projectLines(d: DesignState, byId: Map<string, Product>): Projec
 export const fmtMoney = (n: number) => `${Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ")} so'm`;
 export const fmtM = (m: number) => `${m.toFixed(2)} m`;
 export const fmtCm = (m: number) => `${Math.round(m * 100)} cm`;
-export const unitLabel: Record<string, string> = { sheet: "sheet", piece: "pc", m: "m", set: "set" };
+export const unitLabel: Record<string, string> = { sheet: "list", piece: "dana", m: "m", set: "kompl." };
 export const availLabel: Record<string, { text: string; cls: string }> = {
-  in_stock: { text: "In stock", cls: "bg-emerald-50 text-emerald-700" },
-  low_stock: { text: "Low stock", cls: "bg-amber-50 text-amber-700" },
-  out_of_stock: { text: "Out of stock", cls: "bg-rose-50 text-rose-700" },
+  in_stock: { text: "Bar", cls: "bg-emerald-50 text-emerald-700" },
+  low_stock: { text: "Az qaldı", cls: "bg-amber-50 text-amber-700" },
+  out_of_stock: { text: "Joq", cls: "bg-rose-50 text-rose-700" },
 };

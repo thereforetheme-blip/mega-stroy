@@ -24,6 +24,7 @@ html, body { background: var(--color-beige-50); color: var(--color-navy-900); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
 
+@layer components {
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:9999px; padding:.75rem 1.5rem; font-weight:600; font-size:.875rem; letter-spacing:.04em; transition: all .2s; }
 .btn-primary { background: var(--color-navy-900); color: white; }
 .btn-primary:hover { background: var(--color-navy-700); }
@@ -37,6 +38,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .input { width:100%; border-radius:.75rem; border:1px solid var(--color-beige-200); background:white; padding:.6rem .8rem; font-size:.9rem; outline:none; }
 .input:focus { border-color: var(--color-wood-400); box-shadow: 0 0 0 3px rgb(196 154 108 / .2); }
 .label { display:block; font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color: rgb(18 34 58 / .6); margin-bottom:.35rem; }
+}
 
 .panel-scroll::-webkit-scrollbar { width: 6px; }
 .panel-scroll::-webkit-scrollbar-thumb { background: rgb(18 34 58 / .15); border-radius: 3px; }
@@ -45,3 +47,15 @@ input[type=range] { accent-color: var(--color-wood-500); width: 100%; }
 
 @keyframes fadeUp { from { opacity:0; transform: translateY(16px);} to {opacity:1; transform:none;} }
 .fade-up { animation: fadeUp .7s ease both; }
+
+/* touch-friendly controls */
+button, a, input, select, textarea { touch-action: manipulation; }
+@media (max-width: 1023px) {
+  .input, input, select, textarea { font-size: 16px !important; } /* stops iOS zoom on focus */
+  .input { padding: .75rem .9rem; }
+  input[type=range] { height: 32px; }
+  input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; }
+  input[type=checkbox] { width: 22px; height: 22px; }
+}
+html, body { overscroll-behavior-y: none; }

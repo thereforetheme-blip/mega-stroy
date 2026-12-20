@@ -10,9 +10,9 @@ export default function DesignsView() {
   const byId = useMemo(() => new Map((cat?.products ?? []).map((p) => [p.id, p])), [cat]);
   return (
     <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-wood-500">Professionally designed</p>
-      <h1 className="font-display mt-2 text-4xl sm:text-5xl">Ready-made TV Wall Designs</h1>
-      <p className="mt-3 max-w-xl text-navy-900/60">Open any design in the 3D editor — every material, lamp and dimension stays editable.</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-wood-500">Qánigeler tárepinen jaratılǵan</p>
+      <h1 className="font-display mt-2 text-4xl sm:text-5xl">Tayar TV diywal dizaynları</h1>
+      <p className="mt-3 max-w-xl text-navy-900/60">Qálegen dizayndı 3D redaktorda ashıń — hár bir material, shıra hám ólshemdi ózgertiw múmkin.</p>
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         {(cat?.templates ?? []).map((t) => {
           const total = projectLines(t.design, byId).reduce((s, l) => s + l.total, 0);
@@ -23,9 +23,9 @@ export default function DesignsView() {
                 <div className="max-w-md">
                   <h2 className="font-display text-2xl">{t.name}</h2>
                   <p className="mt-1 text-sm text-navy-900/60">{t.description}</p>
-                  <p className="mt-2 text-xs text-navy-900/50">{t.design.wall.width} × {t.design.wall.height} m wall · from <b className="text-navy-900">{fmtMoney(total)}</b> (estimate)</p>
+                  <p className="mt-2 text-xs text-navy-900/50">{t.design.wall.width} × {t.design.wall.height} m diywal · <b className="text-navy-900">{fmtMoney(total)}</b> (shama menen)</p>
                 </div>
-                <Link href={`/designer/?template=${t.id}`} className="btn btn-primary">Open in 3D</Link>
+                <Link href={`/designer/?template=${t.id}`} className="btn btn-primary">3D de ashıw</Link>
               </div>
             </article>
           );

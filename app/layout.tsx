@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MEGA STROY — 3D TV Wall Designer",
-  description: "Design your dream TV wall in 3D using real bamboo, MDF, PVC panels, moldings and LED lighting from MEGA STROY.",
+  title: "MEGA STROY — 3D TV diywal konstruktorı",
+  description: "MEGA STROY dúkanınıń haqıyqıy bambuk, MDF, PVC panelleri, moldingleri hám LED jaqtılandırıwı menen TV diywalıńızdı 3D de jobalań.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ee801b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="kaa">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

@@ -18,12 +18,12 @@ export default function OrderDialog({ open, onClose, design, lines, total, image
 
   const phoneOk = phone.replace(/\D/g, "").length >= 9;
   const send = async () => {
-    if (!name.trim() || !phoneOk) { setState("error"); setMsg("Please enter your name and a valid phone number."); return; }
-    if (!lines.length) { setState("error"); setMsg("Add at least one product to your project first."); return; }
+    if (!name.trim() || !phoneOk) { setState("error"); setMsg("Atıńızdı hám durıs telefon nomerin jazıń."); return; }
+    if (!lines.length) { setState("error"); setMsg("Aldın joybarǵa keminde bir ónim qosıń."); return; }
     setState("sending"); setMsg("");
     try {
       const r = await submitOrder({ name, phone, address, design, lines, total, image });
-      setState("done"); setMsg(`Order #${r.id.slice(0, 8).toUpperCase()} received. Mega Stroy will call you to confirm measurements and the final price.`);
+      setState("done"); setMsg(`#${r.id.slice(0, 8).toUpperCase()} buyırtpa qabıl etildi. Mega Stroy ólshemlerdi hám aqırǵı bahanı anıqlaw ushın sizge qońıraw etedi.`);
     } catch (e) {
       setState("error"); setMsg((e as Error).message);
     }
@@ -34,31 +34,31 @@ export default function OrderDialog({ open, onClose, design, lines, total, image
       <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-beige-50 p-6 shadow-2xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-start justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-wood-500">Send project</p>
-            <h2 className="font-display text-2xl">Send to Mega Stroy</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-wood-500">Joybardı jiberiw</p>
+            <h2 className="font-display text-2xl">Mega Stroyǵa jiberiw</h2>
           </div>
-          <button onClick={onClose} className="rounded-full p-2 hover:bg-navy-900/5" aria-label="Close">{Icon.close}</button>
+          <button onClick={onClose} className="rounded-full p-2 hover:bg-navy-900/5" aria-label="Jabıw">{Icon.close}</button>
         </div>
 
         {state === "done" ? (
           <div className="rounded-2xl bg-emerald-50 p-6 text-center text-emerald-800">
-            <div className="text-lg font-semibold">Thank you!</div>
+            <div className="text-lg font-semibold">Raxmet!</div>
             <p className="mt-1 text-sm">{msg}</p>
-            <button onClick={onClose} className="btn btn-primary mt-5">Back to designer</button>
+            <button onClick={onClose} className="btn btn-primary mt-5">Konstruktorǵa qaytıw</button>
           </div>
         ) : (
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-3">
-              {!supabaseConfigured && <p className="rounded-xl bg-amber-50 p-3 text-xs text-amber-800">Online ordering is not connected yet. The store must configure Supabase before orders can be received.</p>}
-              <div><label className="label">Your name *</label><input className="input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></div>
-              <div><label className="label">Phone number *</label><input className="input" value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" /></div>
-              <div><label className="label">Address (optional)</label><textarea className="input min-h-20" value={address} onChange={(e) => setAddress(e.target.value)} /></div>
+              {!supabaseConfigured && <p className="rounded-xl bg-amber-50 p-3 text-xs text-amber-800">Onlayn buyırtpa ele qosılmaǵan.</p>}
+              <div><label className="label">Atıńız *</label><input className="input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></div>
+              <div><label className="label">Telefon nomeri *</label><input className="input" value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" /></div>
+              <div><label className="label">Mánzil (májbúriy emes)</label><textarea className="input min-h-20" value={address} onChange={(e) => setAddress(e.target.value)} /></div>
               {state === "error" && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{msg}</p>}
-              <button onClick={send} disabled={state === "sending"} className="btn btn-primary w-full">{state === "sending" ? "Sending…" : "SEND PROJECT"}</button>
+              <button onClick={send} disabled={state === "sending"} className="btn btn-primary w-full">{state === "sending" ? "Jiberilmekte…" : "JOYBARDI JIBERIW"}</button>
             </div>
             <div className="space-y-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {image && <img src={image} alt="Project" className="aspect-video w-full rounded-xl object-cover" />}
+              {image && <img src={image} alt="Joybar" className="aspect-video w-full rounded-xl object-cover" />}
               <div className="rounded-xl bg-white p-3 text-xs">
                 {lines.map((l) => (
                   <div key={l.product.id} className="flex justify-between gap-2 py-1">
@@ -66,7 +66,7 @@ export default function OrderDialog({ open, onClose, design, lines, total, image
                     <span className="shrink-0 font-semibold">{fmtMoney(l.total)}</span>
                   </div>
                 ))}
-                <div className="mt-2 flex justify-between border-t border-navy-900/10 pt-2 text-sm font-bold"><span>Estimated total</span><span>{fmtMoney(total)}</span></div>
+                <div className="mt-2 flex justify-between border-t border-navy-900/10 pt-2 text-sm font-bold"><span>Shama menen jámi</span><span>{fmtMoney(total)}</span></div>
               </div>
             </div>
           </div>

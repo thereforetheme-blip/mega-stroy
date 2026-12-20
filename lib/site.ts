@@ -5,6 +5,6 @@ export const SITE = {
   telegram: "https://t.me/", // TODO: store Telegram
   instagram: "https://instagram.com/", // TODO: store Instagram
   address: "Nukus, Karakalpakstan", // TODO: full street address
-  hours: "Mon–Sat 9:00–19:00",
+  hours: "Dúysembi–Shembi 9:00–19:00",
   mapUrl: "", // optional: Yandex/Google Maps link
 };

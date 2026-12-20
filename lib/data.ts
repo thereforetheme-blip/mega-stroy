@@ -56,7 +56,7 @@ export async function loadCatalog(force = false): Promise<Catalog> {
       };
     } catch (e) {
       cache = null;
-      return { ...DEMO, error: `Could not load catalogue from the database (${(e as Error).message}). Showing demo products.` };
+      return { ...DEMO, error: `Katalogtı bazadan júklew múmkin bolmadı (${(e as Error).message}). Úlgi ónimler kórsetilmekte.` };
     }
   })();
   return cache;
