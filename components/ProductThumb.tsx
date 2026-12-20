@@ -1,15 +1,27 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { swatchUrl } from "@/lib/textures";
 import type { Product } from "@/lib/types";
 import { TEMP_ICON } from "./icons";
 
+// Generate swatches one at a time, only when visible, so phones stay responsive.
+let queue: Promise<void> = Promise.resolve();
+const later = (fn: () => void) => { queue = queue.then(() => new Promise<void>((r) => setTimeout(() => { fn(); r(); }, 0))); };
+
 /** Product photo if uploaded, otherwise a rendered swatch of its 3D material. */
 export default function ProductThumb({ product, className = "" }: { product: Product; className?: string }) {
   const [src, setSrc] = useState<string | null>(product.imageUrl ?? null);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (product.imageUrl) { setSrc(product.imageUrl); return; }
-    if (product.material) setSrc(swatchUrl(product.material));
+    const m = product.material;
+    if (!m || !ref.current) return;
+    let alive = true;
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); later(() => { if (alive) setSrc(swatchUrl(m)); }); }
+    }, { rootMargin: "200px" });
+    io.observe(ref.current);
+    return () => { alive = false; io.disconnect(); };
   }, [product.imageUrl, product.material]);
   if (product.light && !product.imageUrl) {
     return (
@@ -18,8 +30,10 @@ export default function ProductThumb({ product, className = "" }: { product: Pro
       </div>
     );
   }
-  return src ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={product.name} className={`object-cover ${className}`} loading="lazy" />
-  ) : <div className={`bg-beige-200 ${className}`} />;
+  return (
+    <div ref={ref} className={`overflow-hidden bg-beige-200 ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {src && <img src={src} alt={product.name} className="h-full w-full object-cover" loading="lazy" />}
+    </div>
+  );
 }

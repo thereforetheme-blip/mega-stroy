@@ -7,7 +7,7 @@
  */
 import type { MaterialSpec } from "./types";
 
-const SIZE = 512;
+const SIZE = typeof window !== "undefined" && window.innerWidth < 768 ? 384 : 512;
 
 function hex(c: string): [number, number, number] {
   const h = c.replace("#", "");
